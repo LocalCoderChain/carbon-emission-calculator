@@ -11,8 +11,9 @@ Dependencies:
 """
 
 from __future__ import annotations
-import requests
-from requests_oauthlib import OAuth2Session
+
+# requests_oauthlib (~0.5s to import) is loaded inside the functions that
+# use it, so it isn't paid at app startup.
 
 # Google OAuth endpoints
 _AUTHORIZATION_BASE_URL = "https://accounts.google.com/o/oauth2/auth"
@@ -31,6 +32,7 @@ def build_auth_url(client_id: str, redirect_uri: str) -> tuple[str, str]:
     Build the Google authorization URL and return (auth_url, state).
     Store `state` in session to verify the callback.
     """
+    from requests_oauthlib import OAuth2Session
     oauth = OAuth2Session(client_id, redirect_uri=redirect_uri, scope=_SCOPES)
     auth_url, state = oauth.authorization_url(
         _AUTHORIZATION_BASE_URL,
@@ -53,6 +55,7 @@ def fetch_token(
     Returns the token dict.
     """
     import os
+    from requests_oauthlib import OAuth2Session
     os.environ["OAUTHLIB_INSECURE_TRANSPORT"] = "1"   # allow http in dev
 
     oauth = OAuth2Session(
@@ -75,6 +78,7 @@ def get_user_info(token: dict, client_id: str, redirect_uri: str) -> dict:
     Returns dict with keys: email, name, picture, sub (Google user ID)
     """
     import os
+    from requests_oauthlib import OAuth2Session
     os.environ["OAUTHLIB_INSECURE_TRANSPORT"] = "1"
 
     oauth = OAuth2Session(client_id, token=token)

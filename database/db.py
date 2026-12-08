@@ -13,11 +13,15 @@ import json
 import sqlite3
 from datetime import datetime, timedelta
 
-try:
-    import mysql.connector
-    MYSQL_AVAILABLE = True
-except ImportError:
-    MYSQL_AVAILABLE = False
+
+def _load_mysql():
+    """Import the optional MySQL driver on first use (~0.5s), not at startup.
+    Returns the module, or None if it isn't installed."""
+    try:
+        import mysql.connector
+        return mysql.connector
+    except ImportError:
+        return None
 
 
 # ═════════════════════════════════════════════════════════════════════════════
@@ -32,8 +36,9 @@ class DatabaseManager:
         self._init_db()
 
     def _get_connection(self):
-        if self.use_mysql and MYSQL_AVAILABLE:
-            return mysql.connector.connect(
+        mysql_connector = _load_mysql() if self.use_mysql else None
+        if mysql_connector:
+            return mysql_connector.connect(
                 host     = self.config.get("host", "localhost"),
                 port     = self.config.get("port", 3306),
                 database = self.config.get("database", "carbon_db"),
@@ -70,7 +75,7 @@ class DatabaseManager:
         try:
             conn = self._get_connection()
             conn.close()
-            mode = "MySQL" if (self.use_mysql and MYSQL_AVAILABLE) else "SQLite"
+            mode = "MySQL" if (self.use_mysql and _load_mysql()) else "SQLite"
             return True, f"{mode} OK"
         except Exception as e:
             return False, str(e)

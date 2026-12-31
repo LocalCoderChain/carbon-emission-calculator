@@ -10,8 +10,9 @@ Tables:
 
 from __future__ import annotations
 import json
-import sqlite3
 from datetime import datetime, timedelta
+
+from database.engine import get_sqlite_engine, get_mysql_engine
 
 
 def _load_mysql():
@@ -36,16 +37,10 @@ class DatabaseManager:
         self._init_db()
 
     def _get_connection(self):
-        mysql_connector = _load_mysql() if self.use_mysql else None
-        if mysql_connector:
-            return mysql_connector.connect(
-                host     = self.config.get("host", "localhost"),
-                port     = self.config.get("port", 3306),
-                database = self.config.get("database", "carbon_db"),
-                user     = self.config.get("user", "root"),
-                password = self.config.get("password", ""),
-            )
-        return sqlite3.connect(self.db_path)
+        # Pooled connection: close() hands it back to the pool, not the server.
+        if self.use_mysql and _load_mysql():
+            return get_mysql_engine(self.config).raw_connection()
+        return get_sqlite_engine(self.db_path).raw_connection()
 
     def _init_db(self):
         conn = self._get_connection()
@@ -159,7 +154,7 @@ class ProductManager:
         self._init_table()
 
     def _conn(self):
-        return sqlite3.connect(self.db_path)
+        return get_sqlite_engine(self.db_path).raw_connection()
 
     def _init_table(self):
         conn = self._conn()
@@ -248,7 +243,7 @@ class UserManager:
         self._init_table()
 
     def _conn(self):
-        return sqlite3.connect(self.db_path)
+        return get_sqlite_engine(self.db_path).raw_connection()
 
     def _init_table(self):
         conn = self._conn()
@@ -348,7 +343,7 @@ class SessionManager:
         self._init_table()
 
     def _conn(self):
-        return sqlite3.connect(self.db_path)
+        return get_sqlite_engine(self.db_path).raw_connection()
 
     def _init_table(self):
         conn = self._conn()
@@ -439,7 +434,7 @@ class OAuthStateManager:
         self._init_table()
 
     def _conn(self):
-        return sqlite3.connect(self.db_path)
+        return get_sqlite_engine(self.db_path).raw_connection()
 
     def _init_table(self):
         conn = self._conn()
@@ -523,7 +518,7 @@ class ConfigManager:
         self._init_table()
 
     def _conn(self):
-        return sqlite3.connect(self.db_path)
+        return get_sqlite_engine(self.db_path).raw_connection()
 
     def _init_table(self):
         conn = self._conn()

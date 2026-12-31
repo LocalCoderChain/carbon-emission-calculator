@@ -834,10 +834,14 @@ elif page == "Calculate Carbon Emissions":
             st.markdown('<div class="sub-section-title">Wooden Pallet</div>', unsafe_allow_html=True)
             st.markdown(
                 '<div class="info-box">Pallet Size totals are calculated automatically. '
-                'Deck / Runner-Block / Plank-Runner dimensions, weight, and wood type '
-                'are editable per component (Weight always recalculates live).</div>',
+                'Top Deck / Blocks / Bottom Boards dimensions, count, and wood type '
+                'are editable per component; fields taken from the product size are locked. '
+                'Weight recalculates live.</div>',
                 unsafe_allow_html=True
             )
+
+            st.image(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                  "assets", "pallet_diagram.svg"), width=600)
 
             _wood_opts = ["Solidwood", "Plywood"]
             _pallet_defaults = {d["row"]: d for d in pallet_component_defaults(length_mm, width_mm)}
@@ -866,7 +870,7 @@ elif page == "Calculate Carbon Emissions":
             # ── Deck — Length/Width read-only (from product size); Height/Count/Wood Type editable ──
             _dd = _pallet_defaults["Deck"]
             c = st.columns(_col_w)
-            _pallet_label_cell(c[0], "Deck")
+            _pallet_label_cell(c[0], "Top Deck")
             deck_length = _dd["length_mm"]
             deck_width  = _dd["width_mm"]
             c[3].number_input("Deck Length", value=round(deck_length, 1), disabled=True,
@@ -892,7 +896,7 @@ elif page == "Calculate Carbon Emissions":
             # ── Runner/Block — every cell editable ──
             _rd = _pallet_defaults["Runner/Block"]
             c = st.columns(_col_w)
-            _pallet_label_cell(c[0], "Runner/Block")
+            _pallet_label_cell(c[0], "Blocks")
             runner_length = c[3].number_input(
                 "Runner Length", value=_pf("pallet_runner_length_mm", float(_rd["length_mm"])),
                 step=1.0, format="%.1f", label_visibility="collapsed", key="pallet_runner_length_mm")
@@ -918,7 +922,7 @@ elif page == "Calculate Carbon Emissions":
             # ── Plank/Runner — Length read-only (=pallet width); Width/Height/Count/Wood Type editable ──
             _pd = _pallet_defaults["Plank/Runner"]
             c = st.columns(_col_w)
-            _pallet_label_cell(c[0], "Plank/Runner")
+            _pallet_label_cell(c[0], "Bottom Boards")
             plank_length = _pd["length_mm"]
             c[3].number_input("Plank Length", value=round(plank_length, 1), disabled=True,
                                label_visibility="collapsed", key="pallet_plank_length_ro")
@@ -1773,7 +1777,7 @@ elif page == "Settings":
                 "Ply-adjusted area m²","Weight with ply density factor",
                 "Wall thickness mm","Solidwood or Plywood",
                 "Hollow box net volume m³","×600 kg/m³",
-                "Pallet wood type","Deck+Runner+Plank volume m³","×500 kg/m³",
+                "Pallet wood type","Top Deck+Blocks+Bottom Boards volume m³","×500 kg/m³",
                 "wt×0.491","wt×wood factor","wt×pallet factor",
                 "dist×(kg/1000)×transport_factor","Same, physical path"],
         }), use_container_width=True, hide_index=True)

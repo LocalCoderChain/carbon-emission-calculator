@@ -415,14 +415,14 @@ def render():
         st.markdown("---")
         st.markdown("### Pallet Constants")
         pallet_keys = [
-            ("pallet_deck_h",       "Deck Height (mm)",    "int"),
-            ("pallet_runner_l",     "Runner Length (mm)",  "int"),
-            ("pallet_runner_w",     "Runner Width (mm)",   "int"),
-            ("pallet_runner_h",     "Runner Height (mm)",  "int"),
-            ("pallet_runner_count", "Runner Count",        "int"),
-            ("pallet_plank_w",      "Plank Width (mm)",    "int"),
-            ("pallet_plank_h",      "Plank Height (mm)",   "int"),
-            ("pallet_plank_count",  "Plank Count",         "int"),
+            ("pallet_deck_h",       "Top Deck Height (mm)",    "int"),
+            ("pallet_runner_l",     "Block Length (mm)",  "int"),
+            ("pallet_runner_w",     "Block Width (mm)",   "int"),
+            ("pallet_runner_h",     "Block Height (mm)",  "int"),
+            ("pallet_runner_count", "Block Count",        "int"),
+            ("pallet_plank_w",      "Bottom Board Width (mm)",    "int"),
+            ("pallet_plank_h",      "Bottom Board Height (mm)",   "int"),
+            ("pallet_plank_count",  "Bottom Board Count",         "int"),
             ("pallet_density",      "Wood Density (kg/m³)","int"),
             ("box_clearance",       "Box Clearance (mm)",  "int"),
         ]

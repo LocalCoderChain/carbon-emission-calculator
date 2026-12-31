@@ -13,7 +13,7 @@ The tool lets users model a shipment's packaging (corrugated box, wooden box, wo
 * **External API Integration** - automatic road/rail/sea/air distance lookups via the OpenRouteService geocoding + routing APIs
 * **Secure Configuration** - all API keys, OAuth credentials, and DB credentials are read from environment variables (`.env`), never hardcoded
 * **Data Integrity** - soft-delete pattern for calculation records (users can delete their own records; admins retain full visibility and can restore them)
-* **Interactive Calculation Grid** - a live, per-component pallet breakdown (Deck / Runner-Block / Plank-Runner) with editable dimensions and wood type per row, weight recalculating in real time
+* **Interactive Calculation Grid** - a live, per-component pallet breakdown (Top Deck / Blocks / Bottom Boards) with editable dimensions and wood type per row, weight recalculating in real time
 
 ---
 
@@ -21,7 +21,7 @@ The tool lets users model a shipment's packaging (corrugated box, wooden box, wo
 
 **Calculation Engine**
 * Packaging weight estimation from product dimensions (corrugated box, wooden box, wooden pallet)
-* Per-component pallet breakdown - Deck, Runner/Block, and Plank/Runner each with independently editable dimensions, count, and wood type; weight and CO₂ recompute live
+* Per-component pallet breakdown - Top Deck, Blocks, and Bottom Boards each with independently editable dimensions, count, and wood type; weight and CO₂ recompute live
 * FEFCO box style selection (201 / 200 / 310) for corrugated boxes - recorded per calculation for reporting; not yet factored into the weight formula
 * Carbon emission calculations for packaging materials and 5 plastic subtypes
 * Transport emission calculations for Road, Rail, Sea, and Air
@@ -148,7 +148,7 @@ The application can calculate:
 
 * Corrugated box weight and area
 * Wooden box weight and volume
-* Per-component wooden pallet weight (Deck / Runner-Block / Plank-Runner)
+* Per-component wooden pallet weight (Top Deck / Blocks / Bottom Boards)
 * Packaging material emissions (corrugated, wood, plastic - 5 subtypes)
 * Transportation emissions across Road, Rail, Sea, and Air
 * Total carbon footprint, compared across Design vs. Physical input methods
